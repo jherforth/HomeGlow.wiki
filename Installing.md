@@ -72,7 +72,7 @@ pull the latest version:
    cd homeglow                # or wherever your docker-compose.yml lives
    docker compose pull
    docker compose up -d
-
+```
 **Advanced / Alternative Installation**
 
 ### Development / Build from Source
