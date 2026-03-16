@@ -81,7 +81,7 @@ Useful if you want to contribute or test bleeding-edge changes.
    git clone https://github.com/jherforth/HomeGlow.git
    cd HomeGlow
    docker compose -f docker-compose.dev.yml up --build
-
+```
 The dev setup mounts the code for live reloading.
 
 ### Custom Port / HTTPS / Reverse Proxy
@@ -102,13 +102,13 @@ All persistent data lives in these folders (created automatically):
 Backup recommendation:
    ```bash
    tar -czf homeglow-backup-$(date +%Y%m%d).tar.gz homeglow/data homeglow/uploads
-
+```
 ### Troubleshooting
 
 Widgets not loading → Check browser console (F12), verify API keys, look at container logs:
    ```bash
    docker compose logs -f
-
+```
 * Weather blank → Confirm OpenWeatherMap key and that your zip code is valid
 * Calendar not syncing → Test ICS/CalDAV URL directly in browser
 * Port conflict → Change FRONTEND_PORT and restart
