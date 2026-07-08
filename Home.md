@@ -51,6 +51,7 @@ All running locally on your hardware — no cloud accounts, no monthly fees, no 
 ## Quick Links
 
 - **[Live Demo](https://demo.homeglow.dev)** — Try it right now (default widgets & layout)  
+- **[Demo Mode](Demo-Mode)** — What the demo shows, and how to run your own  
 - **[Full GitHub Repository](https://github.com/jherforth/HomeGlow)** — Source code, issues, releases  
 - **[Project Website](https://homeglow.dev)** — More screenshots & overview  
 - **[Discord Community](https://discord.gg/wFJEna8AdC)** — Chat, share setups, get help, suggest features  
