@@ -17,31 +17,22 @@ All running locally on your hardware — no cloud accounts, no monthly fees, no 
 - **Touch-First Design** — Drag, resize, swipe — perfect for fingers, not just mice  
 - **No Subscriptions** — Unlike many commercial alternatives  
 - **Modular Widgets** — Enable/disable/rearrange exactly what your family needs  
-- **Dark/Light Mode** — Auto or manual, saved per device  
+- **Dark/Light Mode** — Auto or manual, for the household, with a per-display override  
 - **Open Source** — MIT licensed, actively developed, community welcome!
 
 ## Key Features
 
-- **Calendar**
-  Month and week views of several calendars: public ICS links, CalDAV, iCloud (read-only), and Google (two-way sync)
-  Duplicates across calendars merged into one event
+- **Calendar**: month and week views of several calendars. Public ICS links, CalDAV, iCloud (read-only) and Google (two-way sync). Duplicates across calendars are merged into one event.
+- **Chores & Rewards**: chores for each family member, with clams to earn and prizes to spend them on. Due dates, due-time sounds, expiring chores, follow-up chores and bonus chores. Routines are checklists of steps a child ticks off, with streak rewards.
+- **Photos**: a slideshow or grid from your Immich library, a Google Photos selection, or photos uploaded from a phone.
+- **Weather**: current conditions and a three-day forecast, from OpenWeatherMap or your Home Assistant.
+- **Home Assistant**: build panels of your devices' buttons and readings, with no code.
+- **Plugins**: install widgets from the HomeGlowPlugins repository, or write your own HTML widget.
+- **Displays**: each display has its own tabs, layout, screensaver and touch settings. Light, dark or automatic themes are set for the household, with a per-display override.
+- **Phones**: notifications when chores are done, through the browser, the ntfy app or the Home Assistant app, and a mobile layout.
+- **Admin Panel**: an admin PIN, controls that hide parent options on wall displays, and backup & restore.
 
-- **Chores & Rewards**
-  Chores for each family member, with clams to earn and prizes to spend them on
-  Due dates and due-time sounds, expiring chores, follow-up chores, bonus chores
-  Routines: checklists of steps that a child ticks off, with streak rewards
-
-- **Photos**
-  A slideshow or grid from your Immich library, a Google Photos selection, or photos uploaded from a phone
-
-- **Weather**
-  Current conditions and a three-day forecast, from OpenWeatherMap or your Home Assistant
-
-- **Home Assistant**
-  Build panels of your devices' buttons and readings, with no code
-
-- **Plugins**
-  Install widgets from the HomeGlowPlugins repository, or## Quick Links
+## Quick Links
 
 - **[How-To Guide](How-To-Guide)**: how to use HomeGlow and each of its features
 - **[Installing](Installing)**: Docker, Proxmox, and first-time setup
@@ -51,12 +42,6 @@ All running locally on your hardware — no cloud accounts, no monthly fees, no 
 - **[Full GitHub Repository](https://github.com/jherforth/HomeGlow)**: source code, issues, releases
 - **[Project Website](https://homeglow.dev)**: more screenshots & overview
 - **[Discord Community](https://discord.gg/wFJEna8AdC)**: chat, share setups, get help, suggest features
-
-ts & layout)  
-- **[Demo Mode](Demo-Mode)** — What the demo shows, and how to run your own  
-- **[Full GitHub Repository](https://github.com/jherforth/HomeGlow)** — Source code, issues, releases  
-- **[Project Website](https://homeglow.dev)** — More screenshots & overview  
-- **[Discord Community](https://discord.gg/wFJEna8AdC)** — Chat, share setups, get help, suggest features  
 
 ## Who Is It For?
 

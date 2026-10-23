@@ -22,7 +22,7 @@ Menu paths are written the way the app shows them. For example, **Family → Cho
 9. [Security: the admin PIN and controls on displays](#9-security-the-admin-pin-and-controls-on-displays)
 10. [Home Assistant](#10-home-assistant)
 11. [Plugins and custom widgets](#11-plugins-and-custom-widgets)
-12. [Notifications on phones](#12-notifications-on-phones)
+12. [Notifications](#12-notifications)
 13. [System: language, time zone, connections and backups](#13-system-language-time-zone-connections-and-backups)
 14. [Troubleshooting](#14-troubleshooting)
 
@@ -396,26 +396,76 @@ If you build your own, see [Custom Widget Development](https://github.com/jherfo
 
 ---
 
-## 12. Notifications on phones
+## 12. Notifications
 
-HomeGlow can send a phone a notification when a chore or a routine is done, or when someone has finished all of the day's chores, even when HomeGlow is closed.
+HomeGlow can tell phones when a chore or routine is done, or when someone has finished all of the day's chores, even when HomeGlow is closed. Plugins can send their own messages too. Everything is set up in **Admin Panel → System → Notifications**, on one page with three ways to deliver the same messages. Use whichever suits your household: browser notifications are enough for most, and ntfy and the Home Assistant app are there for more.
 
-Notifications are set up **on the phone itself**, because the phone has to give permission.
+At the top of the page is **Address a tap opens**: the address of your HomeGlow (for example `http://homeglow.lan:3000`). Tapping an ntfy or Home Assistant notification opens this address. It starts as the address you're using now; choose **Save** to keep it.
 
-1. Open HomeGlow on the phone, and open **Admin Panel → Displays → Devices**.
-2. Under **Notifications on this device**, choose **TURN ON NOTIFICATIONS**, and allow notifications when the phone asks.
-3. Choose what to hear about: chore and routine events, and any plugin messages.
-4. Choose whose chores to hear about: everyone, or only certain family members.
-5. Choose **Send a test** to check that it works.
+### Who hears what
+
+Each device, ntfy topic and phone chooses for itself:
+
+- **Hears about:** **A chore or routine is done**, **Someone finishes all of today's chores**, and any plugin that can send messages, under **Messages from:**.
+- **About:** everyone, or only the family members you tick.
+
+Messages come in English or Spanish, in the language the recipient was set up in.
+
+### 🔔 Browser notifications
+
+This is the default. A phone or computer gets notifications through its own browser.
+
+1. Open HomeGlow on the device you want to set up, go to this page, and choose **TURN ON NOTIFICATIONS** in the **Notifications on this device** card. Allow notifications when the browser asks.
+2. Choose what this device hears about, and about whom.
+3. Choose **Send a test** to check it.
+
+The **Devices with notifications on** table lists every device that has them on, with what it hears, its last message, and buttons to send a test or turn its notifications off.
 
 Things to know:
 
-- **HTTPS is required.** Browsers only allow notifications on a secure page. A HomeGlow opened at `http://192.168.…` can't send them.
+- **HTTPS is required.** Browsers only allow notifications on a secure page. A HomeGlow opened at `http://192.168.…` can't send them, so use ntfy or the Home Assistant app there instead.
 - **On an iPhone or iPad**, add HomeGlow to the Home Screen first (Share → Add to Home Screen), and open it from there. This needs iOS 16.4 or later.
-- Turn notifications off from the same card, or from the table of devices on the same page. Deleting a display also turns its notifications off.
-- Messages are in the language the device used when it turned notifications on.
+- A device's notifications are turned off from its own card, or from the table. Deleting a display turns its notifications off too.
 
----
+### 📨 ntfy
+
+[ntfy](https://ntfy.sh) is a free app for Android (including the F-Droid build) and iPhone. It needs no HTTPS and no web app on the Home Screen, so it's a good choice for a phone that browser notifications don't suit.
+
+1. **Turn on** the switch **Send notifications with ntfy**.
+2. Set the **ntfy server**. It's `https://ntfy.sh` by default, or the address of your own ntfy server.
+3. If your server needs a login, enter an **Access token**. It's stored encrypted and never shown again. Use **Remove token** to clear it.
+4. Choose **SAVE NTFY**, then **TEST CONNECTION** to check the server can be reached.
+
+Then add a **topic** for each phone. A topic is a name the phone subscribes to:
+
+1. Choose **Add topic** and give it a name, such as "Mom's phone".
+2. Keep the **Topic** name random. The refresh button makes a new one. Anyone who knows a topic's name can read its messages, so on the public ntfy.sh server a random name matters.
+3. Choose what the phone hears about, and about whom, then save.
+
+On the phone, open the ntfy app, tap **+**, and enter the topic name. If you use your own server, choose **Use another server** and enter its address first.
+
+Each topic's **Last message** shows whether its last message arrived. Use the bell to send it a test, the pencil to edit it, or the trash can to delete it.
+
+### 🏠 Home Assistant app
+
+If you have connected Home Assistant (see [Home Assistant](#10-home-assistant)), every phone with the **Home Assistant Companion** app appears in this box.
+
+- Turn a phone on with its switch, then choose what it hears about and about whom. Use the pencil to change its name or choices later.
+- **Look again** asks Home Assistant for the list of phones again.
+- A phone marked **Not in Home Assistant** is one you've turned on that Home Assistant no longer lists.
+
+If Home Assistant isn't connected, this box says so and tells you where to connect it.
+
+### Urgent messages
+
+Plugins can mark a message as **urgent**, for things that can't wait. An urgent message rings through silent mode where the phone allows it:
+
+- **Android** (Home Assistant app): the alarm sound.
+- **iPhone** (Home Assistant app): a critical alert. Allow **Critical Alerts** for the Home Assistant app in the iPhone's settings first.
+- **ntfy**: the highest priority.
+- **Browser notifications**: high urgency.
+
+Chore messages are never urgent. Use urgent sparingly, for things like "the grill is on fire".
 
 ## 13. System: language, time zone, connections and backups
 
@@ -463,6 +513,6 @@ When you move HomeGlow to a new server, set `ENCRYPTION_KEY` on the new server t
 
 **Changes don't show on another display.** Reload that display. Household settings reach other displays within a few minutes, but a reload is quicker.
 
-**Notifications don't arrive on a phone.** Check that HomeGlow is opened over HTTPS, that the phone allows notifications for it, and (on an iPhone) that it's opened from the Home Screen.
+**Notifications don't arrive.** For browser notifications, check that HomeGlow is opened over HTTPS, that the device allows notifications, and (on an iPhone) that it's opened from the Home Screen. For ntfy, check the topic's **Last message** and the server's address. For the Home Assistant app, check that Home Assistant is connected, and that the phone is still listed.
 
 **Something else.** Check the container logs (`docker compose logs -f`), or ask on the [Discord](https://discord.gg/wFJEna8AdC) or in a [GitHub issue](https://github.com/jherforth/HomeGlow/issues).
