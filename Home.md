@@ -3,7 +3,7 @@
 **HomeGlow** is your **self-hosted**, **subscription-free** smart home dashboard — built specifically for touch displays like wall-mounted tablets, Raspberry Pi setups, or living-room screens.
 
 Think of it as a beautiful, always-on family command center:  
-- Shared calendar & meal planning  
+- Shared family calendar  
 - Kid-friendly chores with rewards  
 - Family photos from your own library  
 - Local weather at a glance  
@@ -22,35 +22,37 @@ All running locally on your hardware — no cloud accounts, no monthly fees, no 
 
 ## Key Features
 
-- **Calendar**  
-  Multiple sources (ICS from Google/Apple, CalDAV servers)  
-  Month/week views, color-coded events, built-in meal planner
+- **Calendar**
+  Month and week views of several calendars: public ICS links, CalDAV, iCloud (read-only), and Google (two-way sync)
+  Duplicates across calendars merged into one event
 
-- **Chores & Rewards**  
-  Assign tasks to family members  
-  Swipe to complete, earn "clams" (points), unlock prizes  
-  Sticky/recurring tasks + bonus one-offs
+- **Chores & Rewards**
+  Chores for each family member, with clams to earn and prizes to spend them on
+  Due dates and due-time sounds, expiring chores, follow-up chores, bonus chores
+  Routines: checklists of steps that a child ticks off, with streak rewards
 
-- **Photos**  
-  Pull beautiful memories from your self-hosted **Immich** library  
-  Auto-rotating slideshow or grid
+- **Photos**
+  A slideshow or grid from your Immich library, a Google Photos selection, or photos uploaded from a phone
 
-- **Weather**  
-  Current conditions + 3-day forecast  
-  Temperature graphs, feels-like, wind, icons  
-  (Uses free OpenWeatherMap API)
+- **Weather**
+  Current conditions and a three-day forecast, from OpenWeatherMap or your Home Assistant
 
-- **Custom Widgets**  
-  Add your own HTML snippets (clocks, quotes, notes, iframes…)  
-  Full theme control + transparency options
+- **Home Assistant**
+  Build panels of your devices' buttons and readings, with no code
 
-- **Admin Panel**  
-  Easy browser-based setup  
-  PIN protection, widget refresh intervals, family profiles
+- **Plugins**
+  Install widgets from the HomeGlowPlugins repository, or## Quick Links
 
-## Quick Links
+- **[How-To Guide](How-To-Guide)**: how to use HomeGlow and each of its features
+- **[Installing](Installing)**: Docker, Proxmox, and first-time setup
+- **[Live Demo](https://demo.homeglow.dev)**: try it right now (default widgets & layout)
+- **[Demo Mode](Demo-Mode)**: what the demo shows, and how to run your own
+- **[Google Calendar Syncing](Google-Calendar-Syncing)**: connect Google Calendar and Google Photos
+- **[Full GitHub Repository](https://github.com/jherforth/HomeGlow)**: source code, issues, releases
+- **[Project Website](https://homeglow.dev)**: more screenshots & overview
+- **[Discord Community](https://discord.gg/wFJEna8AdC)**: chat, share setups, get help, suggest features
 
-- **[Live Demo](https://demo.homeglow.dev)** — Try it right now (default widgets & layout)  
+ts & layout)  
 - **[Demo Mode](Demo-Mode)** — What the demo shows, and how to run your own  
 - **[Full GitHub Repository](https://github.com/jherforth/HomeGlow)** — Source code, issues, releases  
 - **[Project Website](https://homeglow.dev)** — More screenshots & overview  
